@@ -2,14 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
 
-import type { cakes } from "@/constants/data";
 import {
   formatPrice,
   getDiscountedPrice,
   isCakeDiscounted,
 } from "@/constants/pricing";
-
-type Cake = (typeof cakes)[number];
+import { cakeImageAlt, type Cake } from "@/lib/cakes";
 
 type CakeCardProps = {
   cake: Cake;
@@ -29,7 +27,7 @@ export default function CakeCard({ cake, index }: CakeCardProps) {
         >
           <Image
             src={cake.image}
-            alt={cake.name}
+            alt={cakeImageAlt(cake)}
             fill
             sizes="(max-width: 700px) 44vw, (max-width: 1000px) 43vw, 22vw"
             className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.045]"

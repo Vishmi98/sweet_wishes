@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { blogs } from "@/constants/blogs";
 import { cakes } from "@/constants/data";
+import { activeCategories } from "@/lib/cakes";
 import { absoluteUrl, toIsoDate } from "@/lib/site";
 
 // /reviews is left out on purpose: it shows sample reviews and is marked noindex.
@@ -15,6 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/shop"), changeFrequency: "weekly", priority: 0.9 },
+    ...activeCategories.map((category) => ({
+      url: absoluteUrl(`/shop/${category.slug}`),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     ...cakes.map((cake) => ({
       url: absoluteUrl(`/shop/${cake.slug}`),
       changeFrequency: "monthly" as const,

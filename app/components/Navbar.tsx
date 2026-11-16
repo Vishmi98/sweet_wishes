@@ -68,7 +68,7 @@ export default function Navbar() {
       <header className="relative z-[5] flex h-[88px] items-center justify-between border-b border-[rgba(53,42,41,.055)] bg-paper px-[6.1%] max-[700px]:h-[70px] max-[700px]:px-[6%]">
         <Link
           className="shrink-0 whitespace-nowrap font-[Georgia,Times_New_Roman,serif] text-[27px] font-medium tracking-[-.07em] max-[700px]:text-2xl"
-          href="/#home"
+          href="/"
           aria-label="Sweet Wishes home"
         >
           <Image

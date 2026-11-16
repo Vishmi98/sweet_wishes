@@ -4,8 +4,9 @@ export const DISCOUNTED_CAKE_SLUGS: readonly string[] = [
   "classic-white-bride-to-be-cake",
   "3rd-anniversary-celebration-cake",
   "mr-and-mrs-romantic-cake",
-  // "strawberry-basket-celebration-cake",
-  // "3rd-anniversary-celebration-cake",
+  "christmas-tree-butter-cake",
+  "santa-claus-butter-cake",
+  "christmas-wreath-butter-cake",
 ];
 
 export function isCakeDiscounted(slug: string) {

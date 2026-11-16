@@ -11,7 +11,7 @@ export const cakes = [
         story: "A fun and personalized birthday cake featuring a detailed motorcycle topper, vibrant green accents, and a custom age design. Perfect for motorcycle lovers and adventurous celebrations.",
         ingredients: ["Butter cake", "Buttericing frosting", "Fondant decorations"],
         price: 6000,
-        image: "/3.jpeg",
+        image: "/cakes/birthday-motorcycle-cake.jpeg",
     },
     {
         slug: "pink-flower-birthday-cake",
@@ -21,7 +21,7 @@ export const cakes = [
         story: "A charming pink celebration cake topped with a beautiful fresh flower. Its soft pastel design makes it a lovely choice for elegant and joyful birthday moments.",
         ingredients: ["Butter cake", "Pink buttericing", "Fondant decorations", "Fresh flower"],
         price: 6000,
-        image: "/4.jpeg",
+        image: "/cakes/pink-flower-birthday-cake.jpeg",
     },
     {
         slug: "blue-dad-celebration-cake",
@@ -31,7 +31,7 @@ export const cakes = [
         story: "A heartfelt celebration cake decorated with rich blue buttericing and a personalized 'DAD' message. A thoughtful centerpiece for celebrating a special father figure.",
         ingredients: ["Butter cake", "Blue buttericing", "Fondant decorations"],
         price: 5800,
-        image: "/5.jpeg",
+        image: "/cakes/blue-dad-celebration-cake.jpeg",
     },
     {
         slug: "chocolate-cookie-drip-cake",
@@ -41,7 +41,7 @@ export const cakes = [
         story: "A rich and indulgent chocolate cake finished with smooth chocolate drip, crunchy cookies, chocolate bars, and delicious bite-sized treats. Made for serious chocolate lovers.",
         ingredients: ["Chocolate cake", "Chocolate buttericing", "Chocolate ganache", "Assorted cookies", "Chocolate toppings"],
         price: 7000,
-        image: "/6.png",
+        image: "/cakes/chocolate-cookie-drip-cake.png",
     },
     {
         slug: "chocolate-biscuits-cupcakes",
@@ -58,7 +58,7 @@ export const cakes = [
             "Chocolate biscuits decorations",
         ],
         price: 1500,
-        image: "/7.png",
+        image: "/cakes/chocolate-biscuits-cupcakes.png",
     },
     {
         slug: "panda-theme-cupcakes",
@@ -74,7 +74,7 @@ export const cakes = [
             "Fondant decorations",
         ],
         price: 2400,
-        image: "/8.png",
+        image: "/cakes/panda-theme-cupcakes.png",
     },
     {
         slug: "classic-white-bride-to-be-cake",
@@ -91,7 +91,7 @@ export const cakes = [
             "Gold cake topper",
         ],
         price: 5500,
-        image: "/10.jpeg",
+        image: "/cakes/classic-white-bride-to-be-cake.jpeg",
     },
     {
         slug: "pink-flower-bento-cupcake-box",
@@ -108,7 +108,7 @@ export const cakes = [
             "Sprinkles",
         ],
         price: 2200,
-        image: "/17.jpeg",
+        image: "/cakes/pink-flower-bento-cupcake-box.jpeg",
     },
 
     {
@@ -126,7 +126,7 @@ export const cakes = [
             "KitKats",
         ],
         price: 12000,
-        image: "/18.jpeg",
+        image: "/cakes/strawberry-basket-celebration-cake.jpeg",
     },
 
     {
@@ -144,7 +144,7 @@ export const cakes = [
             "Wafer papers"
         ],
         price: 8000,
-        image: "/19.jpeg",
+        image: "/cakes/golden-19th-birthday-cake.jpeg",
     },
 
     {
@@ -161,7 +161,7 @@ export const cakes = [
             "Red fondant hearts",
         ],
         price: 5800,
-        image: "/20.jpeg",
+        image: "/cakes/3rd-anniversary-celebration-cake.jpeg",
     },
     {
         slug: "mr-and-mrs-romantic-cake",
@@ -178,7 +178,7 @@ export const cakes = [
             "Cake topper",
         ],
         price: 8000,
-        image: "/13.jpeg",
+        image: "/cakes/mr-and-mrs-romantic-cake.jpeg",
     },
 
     {
@@ -196,7 +196,7 @@ export const cakes = [
             "Non-edible cake topper",
         ],
         price: 8000,
-        image: "/14.jpeg",
+        image: "/cakes/23rd-birthday-tattoo-cake.jpeg",
     },
 
     {
@@ -215,7 +215,7 @@ export const cakes = [
             "Non-edible cake topper"
         ],
         price: 6500,
-        image: "/15.jpeg",
+        image: "/cakes/nippa-shop-opening-celebration-cake.jpeg",
     },
 
     {
@@ -234,7 +234,7 @@ export const cakes = [
             "Non-edible cake topper",
         ],
         price: 7000,
-        image: "/16.jpeg",
+        image: "/cakes/rainbow-princess-birthday-cake.jpeg",
     },
     {
         slug: "bachelor-party-bum-cake",
@@ -251,7 +251,7 @@ export const cakes = [
             "Edible lettering",
         ],
         price: 8000,
-        image: "/21.jpeg",
+        image: "/cakes/bachelor-party-bum-cake.jpeg",
     },
     {
         slug: "chocolates-drip-cake",
@@ -270,7 +270,7 @@ export const cakes = [
             "Cake topper",
         ],
         price: 7000,
-        image: "/12.jpeg",
+        image: "/cakes/chocolates-drip-cake.jpeg",
     },
 
     {
@@ -289,7 +289,7 @@ export const cakes = [
             "Personalized cake topper",
         ],
         price: 5800,
-        image: "/22.jpeg",
+        image: "/cakes/dad-mom-half-half-celebration-cake.jpeg",
     },
     {
         slug: "my-wife-floral-birthday-cake",
@@ -308,7 +308,7 @@ export const cakes = [
             "Gold cake topper",
         ],
         price: 6500,
-        image: "/23.png",
+        image: "/cakes/my-wife-floral-birthday-cake.png",
     },
     {
         slug: "royal-crown-birthday-cake",
@@ -327,7 +327,7 @@ export const cakes = [
             "Cake topper",
         ],
         price: 5800,
-        image: "/24.png",
+        image: "/cakes/royal-crown-birthday-cake.png",
     },
     {
         slug: "strawberry-chocolate-drip-birthday-cake",
@@ -345,7 +345,7 @@ export const cakes = [
             "Gold cake topper",
         ],
         price: 6500,
-        image: "/25.jpeg",
+        image: "/cakes/strawberry-chocolate-drip-birthday-cake.jpeg",
     },
     {
         slug: "lavender-floral-crown-birthday-cake",
@@ -370,6 +370,66 @@ export const cakes = [
         ],
 
         price: 6000,
-        image: "/26.jpeg",
+        image: "/cakes/lavender-floral-crown-birthday-cake.jpeg",
+    },
+
+    // SAMPLE Christmas cakes: the images are placeholder illustrations and the prices are estimates
+    // based on similar 1kg butter cakes above. Replace each image with a real photo (e.g.
+    // /cakes/christmas-tree-butter-cake.jpeg) and confirm the price and details.
+    {
+        slug: "christmas-tree-butter-cake",
+        name: "Christmas Tree Butter Cake",
+        category: "Christmas Cakes",
+        description:
+            "1kg Butter cake · white buttericing · piped Christmas tree · red & gold sprinkles",
+        story:
+            "A festive butter cake finished in snowy white buttericing, topped with a hand-piped green Christmas tree, a golden star and a scatter of red and gold sprinkles. A cheerful centrepiece for the Christmas table.",
+        ingredients: [
+            "Butter cake",
+            "White buttericing",
+            "Green buttericing",
+            "Red & gold sprinkles",
+            "Gold star topper",
+        ],
+        price: 5500,
+        image: "/cakes/christmas-tree-butter-cake.jpg",
+    },
+    {
+        slug: "santa-claus-butter-cake",
+        name: "Santa Claus Butter Cake",
+        category: "Christmas Cakes",
+        description:
+            "1kg Butter cake · red buttericing · Santa Claus topper · Christmas tree · teddy bear and gift toppers",
+        story:
+            "Celebrate the magic of Christmas with this adorable Santa Claus Butter Cake. Featuring smooth red buttericing, a cute Santa Claus face topper, a festive Christmas tree, an adorable teddy bear, and beautifully crafted Christmas presents on top. Finished with delicate white snow-like piping, this cake is a perfect centrepiece for Christmas celebrations, children's parties, and joyful family gatherings.",
+        ingredients: [
+            "Butter cake",
+            "Red buttericing",
+            "White buttericing",
+            "Santa Claus topper",
+            "Christmas tree topper",
+            "teddy bear topper",
+            "Christmas presents topper",
+            "holly and floral toppers",
+        ],
+        price: 5800,
+        image: "/cakes/santa-claus-butter-cake.jpg",
+    },
+    {
+        slug: "christmas-wreath-butter-cake",
+        name: "Christmas Wreath Butter Cake",
+        category: "Christmas Cakes",
+        description:
+            "1kg Butter cake · ivory buttericing · piped holly wreath · sprinkles & bow",
+        story:
+            "An elegant Christmas cake in soft ivory buttericing, crowned with a piped holly wreath with sprinkles and a red bow. A lovely gift for friends, neighbours and the office party.",
+        ingredients: [
+            "Butter cake",
+            "Ivory buttericing",
+            "Green buttericing",
+            "Red fondant bow & sprinkles",
+        ],
+        price: 5500,
+        image: "/cakes/christmas-wreath-butter-cake.jpg",
     },
 ];

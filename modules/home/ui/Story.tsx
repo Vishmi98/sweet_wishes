@@ -8,7 +8,7 @@ const Story = () => {
             <div className="relative min-h-[450px] overflow-hidden bg-[#e4d7cb] max-[700px]:min-h-[300px]">
                 <Image
                     src="/2.jpeg"
-                    alt="A baker preparing fresh ingredients in a bright kitchen"
+                    alt="A close-up of a decorated cake pots with intricate frosting details"
                     fill
                     sizes="(max-width: 700px) 100vw, 50vw"
                     className="absolute inset-0 h-full w-full object-cover object-center"

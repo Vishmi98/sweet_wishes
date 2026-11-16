@@ -7,10 +7,11 @@ const Hero = () => {
     return (
         <section className="relative grid min-h-[548px] grid-cols-[.95fr_1.05fr] items-center gap-0 overflow-hidden bg-cream px-[10.2%] pt-[52px] pb-[85px] max-[1000px]:px-[8%] max-[700px]:grid-cols-1 max-[700px]:gap-[26px] max-[700px]:px-[7%] max-[700px]:pt-[54px] max-[700px]:pb-[76px]" id="home">
             <div className="relative z-[1] max-w-[500px] py-[7px] pb-[6px] max-[700px]:mx-auto max-[700px]:max-w-[540px]">
-                <p className="eyebrow"><span /> Homemade cakes in Ambalangoda</p>
-                <h1 className="m-0 font-[Georgia,Times_New_Roman,serif] text-[clamp(46px,5.6vw,76px)] font-normal leading-[1.04] tracking-[-.055em] max-[1000px]:text-[58px] max-[700px]:text-[clamp(48px,12vw,66px)]">
+                {/* The h1 carries the search phrase; the large slogan below is styled text, not the heading. */}
+                <h1 className="eyebrow"><span /> Homemade cakes in Ambalangoda</h1>
+                <p className="m-0 font-[Georgia,Times_New_Roman,serif] text-[clamp(46px,5.6vw,76px)] font-normal leading-[1.04] tracking-[-.055em] max-[1000px]:text-[58px] max-[700px]:text-[clamp(48px,12vw,66px)]">
                     A little slice<br />of <em className="font-normal text-rose">something lovely.</em>
-                </h1>
+                </p>
                 <p className="my-[23px] mb-[26px] max-w-[385px] text-[13px] leading-[1.85] text-[#766c68] max-[700px]:mt-[19px] max-[700px]:max-w-[400px]">
                     Small batch cakes made by hand, with the good stuff and a whole lot
                     of heart. Because every day deserves a little celebration.
@@ -30,7 +31,7 @@ const Hero = () => {
                 <div className="relative h-[420px] overflow-hidden rounded-[49%_49%_3px_3px/43%_43%_3px_3px] bg-[#e9dcd1] shadow-[0_18px_50px_rgba(80,55,47,.1)] max-[1000px]:h-[340px] max-[700px]:h-[clamp(260px,77vw,360px)]">
                     <Image
                         src="/1.png"
-                        alt="A freshly frosted celebration cake topped with berries"
+                        alt="Overhead view of a white frosted birthday cake decorated with piped pink flowers, gold sugar pearls, and a wooden Happy Birthday topper"
                         fill
                         priority
                         sizes="(max-width: 700px) 90vw, 45vw"

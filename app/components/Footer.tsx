@@ -113,6 +113,22 @@ export default function Footer() {
                 </svg>
               </a>
 
+              {/* Instagram */}
+              <a
+                href="https://www.instagram.com/sweetwisheslk?srtk=MXdjaDZmbnVhNHZidg%3D%3D&utm_source=qr"
+                aria-label="Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-full bg-white border border-[#E0D8CC] text-muted hover:text-rose hover:border-rose transition-colors"
+              >
+                <svg
+                  className="w-5 h-5 fill-current"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5Zm4.25 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z" />
+                </svg>
+              </a>
+
               {/* TikTok */}
               <a
                 href="https://www.tiktok.com/@_sweet_wishes_?_r=1&_t=ZS-99tQ8fJIQwW"

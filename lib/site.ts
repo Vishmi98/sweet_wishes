@@ -54,6 +54,7 @@ export const BUSINESS = {
   },
   socialLinks: [
     "https://www.facebook.com/share/1EyP2oAbSq/",
+    "https://www.instagram.com/sweetwisheslk",
     "https://www.tiktok.com/@_sweet_wishes_",
   ],
   priceRange: `LKR ${Math.min(...prices)} - ${Math.max(...prices)}`,

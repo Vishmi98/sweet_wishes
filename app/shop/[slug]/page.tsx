@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 
+import type { CakeCategory } from "@/constants/categories";
 import { cakes } from "@/constants/data";
 import {
   formatPrice,
@@ -16,19 +17,45 @@ import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import ProductOrderOptions from "@/modules/shop/ui/ProductOrderOptions";
 import CakeCard from "@/modules/shop/ui/CakeCard";
+import ShopCatalog from "@/modules/shop/ui/ShopCatalog";
 import JsonLd from "../../components/JsonLd";
+import {
+  activeCategories,
+  cakeImageAlt,
+  cakeMetaDescription,
+  categoryMetaDescription,
+  getActiveCategory,
+  getCakesInCategory,
+  getCategoryOfCake,
+  getDisplayPrice,
+} from "@/lib/cakes";
 import { absoluteUrl, BUSINESS, pageMetadata } from "@/lib/site";
 
+// This route serves both category pages (/shop/birthday-cakes) and cake pages (/shop/<cake-slug>).
+// lib/cakes.ts fails the build if a category and a cake ever share a slug.
 type CakePageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return cakes.map((cake) => ({ slug: cake.slug }));
+  return [...activeCategories, ...cakes].map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: CakePageProps): Promise<Metadata> {
   const { slug } = await params;
+  const category = getActiveCategory(slug);
+
+  if (category) {
+    const [firstCake] = getCakesInCategory(category);
+    return pageMetadata({
+      title: category.title,
+      description: categoryMetaDescription(category),
+      path: `/shop/${category.slug}`,
+      image: firstCake.image,
+      imageAlt: cakeImageAlt(firstCake),
+    });
+  }
+
   const cake = cakes.find((item) => item.slug === slug);
 
   if (!cake) {
@@ -37,10 +64,10 @@ export async function generateMetadata({ params }: CakePageProps): Promise<Metad
 
   return pageMetadata({
     title: cake.name,
-    description: cake.story,
+    description: cakeMetaDescription(cake),
     path: `/shop/${cake.slug}`,
     image: cake.image,
-    imageAlt: cake.name,
+    imageAlt: cakeImageAlt(cake),
   });
 }
 
@@ -54,6 +81,12 @@ export default function CakePage({ params }: CakePageProps) {
 
 async function CakePageContent({ params }: CakePageProps) {
   const { slug } = await params;
+  const activeCategory = getActiveCategory(slug);
+
+  if (activeCategory) {
+    return <CategoryPage category={activeCategory} />;
+  }
+
   const cake = cakes.find((item) => item.slug === slug);
 
   if (!cake) {
@@ -66,6 +99,8 @@ async function CakePageContent({ params }: CakePageProps) {
     .slice(0, 4);
   const hasDiscount = isCakeDiscounted(cake.slug);
   const cakeUrl = absoluteUrl(`/shop/${cake.slug}`);
+  const category = getCategoryOfCake(cake);
+  const categoryUrl = absoluteUrl(`/shop/${category.slug}`);
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -78,7 +113,7 @@ async function CakePageContent({ params }: CakePageProps) {
     offers: {
       "@type": "Offer",
       url: cakeUrl,
-      price: Math.round(getDiscountedPrice(cake.price, hasDiscount)),
+      price: getDisplayPrice(cake),
       priceCurrency: "LKR",
       availability: "https://schema.org/InStock",
       seller: { "@id": absoluteUrl("/#bakery") },
@@ -91,7 +126,8 @@ async function CakePageContent({ params }: CakePageProps) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
       { "@type": "ListItem", position: 2, name: "Our cakes", item: absoluteUrl("/shop") },
-      { "@type": "ListItem", position: 3, name: cake.name, item: cakeUrl },
+      { "@type": "ListItem", position: 3, name: category.label, item: categoryUrl },
+      { "@type": "ListItem", position: 4, name: cake.name, item: cakeUrl },
     ],
   };
 
@@ -104,6 +140,7 @@ async function CakePageContent({ params }: CakePageProps) {
         <nav className="mb-9 flex flex-wrap items-center gap-[10px] text-[10px] text-[#938680] max-[700px]:mb-[25px] max-[700px]:gap-[7px] max-[700px]:text-[9px] [&_a:hover]:text-rose-dark" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span>
           <Link href="/shop">Our cakes</Link><span>/</span>
+          <Link href={`/shop/${category.slug}`}>{category.label}</Link><span>/</span>
           <span aria-current="page">{cake.name}</span>
         </nav>
         <div className="mx-auto grid max-w-[1160px] grid-cols-[1.05fr_.95fr] items-start gap-[clamp(45px,8vw,110px)] max-[1000px]:gap-[38px] max-[700px]:grid-cols-1 max-[700px]:gap-[23px]">
@@ -111,7 +148,7 @@ async function CakePageContent({ params }: CakePageProps) {
             <div className="relative min-h-[500px] overflow-hidden bg-[#f1e8df] max-[1000px]:min-h-[410px] max-[700px]:min-h-[clamp(280px,90vw,460px)]">
               <Image
                 src={cake.image}
-                alt={cake.name}
+                alt={cakeImageAlt(cake)}
                 fill
                 priority
                 sizes="(max-width: 700px) 90vw, 55vw"
@@ -166,9 +203,9 @@ async function CakePageContent({ params }: CakePageProps) {
 
           <Link
             className="group/link text-link text-rose-dark inline-flex items-center gap-2 pb-1 border-b border-line w-fit transition-colors hover:text-ink"
-            href="/shop"
+            href={`/shop/${category.slug}`}
           >
-            Browse all treats
+            See all {category.label.toLowerCase()}
             <FiArrowUpRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
               aria-hidden="true"
@@ -181,6 +218,27 @@ async function CakePageContent({ params }: CakePageProps) {
           ))}
         </div>
       </section>
+      <Footer />
+    </main>
+  );
+}
+
+function CategoryPage({ category }: { category: CakeCategory }) {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Our cakes", item: absoluteUrl("/shop") },
+      { "@type": "ListItem", position: 3, name: category.label, item: absoluteUrl(`/shop/${category.slug}`) },
+    ],
+  };
+
+  return (
+    <main>
+      <JsonLd data={breadcrumbJsonLd} />
+      <Navbar />
+      <ShopCatalog category={category} />
       <Footer />
     </main>
   );

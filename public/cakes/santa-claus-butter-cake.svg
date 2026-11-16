@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="t">
+<title id="t">Santa Claus Butter Cake (illustration)</title>
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fbf6ef"/><stop offset="1" stop-color="#eadccf"/></radialGradient>
+  <linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#e06a6f"/><stop offset=".55" stop-color="#cf4b51"/><stop offset="1" stop-color="#a93a40"/></linearGradient>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<circle cx="90" cy="120" r="6" fill="#ffffff"/><circle cx="700" cy="90" r="6" fill="#ffffff"/><circle cx="160" cy="300" r="6" fill="#ffffff"/><circle cx="650" cy="260" r="6" fill="#ffffff"/><circle cx="80" cy="520" r="6" fill="#ffffff"/><circle cx="720" cy="470" r="6" fill="#ffffff"/><circle cx="250" cy="80" r="6" fill="#ffffff"/><circle cx="560" cy="160" r="6" fill="#ffffff"/>
+<circle cx="130" cy="210" r="3.5" fill="#d97578"/><circle cx="610" cy="330" r="3.5" fill="#d97578"/><circle cx="700" cy="610" r="3.5" fill="#d97578"/><circle cx="110" cy="650" r="3.5" fill="#d97578"/><circle cx="520" cy="70" r="3.5" fill="#d97578"/>
+<ellipse cx="400" cy="705" rx="120" ry="22" fill="#cdbbab"/>
+<rect x="372" y="610" width="56" height="95" fill="#d9c8b8"/>
+<ellipse cx="400" cy="610" rx="275" ry="52" fill="#d9c8b8"/>
+<ellipse cx="400" cy="602" rx="275" ry="52" fill="#efe5da"/>
+<path d="M190,360 L190,570 A210,50 0 0 0 610,570 L610,360 Z" fill="url(#side)"/>
+<ellipse cx="400" cy="360" rx="210" ry="50" fill="#dc5d62"/>
+
+<path d="M190,468 A210,50 0 0 0 610,468 L610,506 A210,50 0 0 1 190,506 Z" fill="#2c2324"/>
+<rect x="364" y="508" width="72" height="56" rx="6" fill="none" stroke="#e8c26a" stroke-width="10"/>
+<circle cx="190" cy="360" r="16" fill="#fffaf3"/><circle cx="194" cy="369.8" r="16" fill="#fffaf3"/><circle cx="206" cy="379.1" r="16" fill="#fffaf3"/><circle cx="225.4" cy="387.8" r="16" fill="#fffaf3"/><circle cx="251.5" cy="395.4" r="16" fill="#fffaf3"/><circle cx="283.3" cy="401.6" r="16" fill="#fffaf3"/><circle cx="319.6" cy="406.2" r="16" fill="#fffaf3"/><circle cx="359" cy="409" r="16" fill="#fffaf3"/><circle cx="400" cy="410" r="16" fill="#fffaf3"/><circle cx="441" cy="409" r="16" fill="#fffaf3"/><circle cx="480.4" cy="406.2" r="16" fill="#fffaf3"/><circle cx="516.7" cy="401.6" r="16" fill="#fffaf3"/><circle cx="548.5" cy="395.4" r="16" fill="#fffaf3"/><circle cx="574.6" cy="387.8" r="16" fill="#fffaf3"/><circle cx="594" cy="379.1" r="16" fill="#fffaf3"/><circle cx="606" cy="369.8" r="16" fill="#fffaf3"/><circle cx="610" cy="360" r="16" fill="#fffaf3"/><circle cx="190" cy="570" r="17" fill="#fffaf3"/><circle cx="193.2" cy="578.7" r="17" fill="#fffaf3"/><circle cx="202.7" cy="587.1" r="17" fill="#fffaf3"/><circle cx="218.1" cy="595" r="17" fill="#fffaf3"/><circle cx="239.1" cy="602.1" r="17" fill="#fffaf3"/><circle cx="265" cy="608.3" r="17" fill="#fffaf3"/><circle cx="295" cy="613.3" r="17" fill="#fffaf3"/><circle cx="328.2" cy="617" r="17" fill="#fffaf3"/><circle cx="363.5" cy="619.2" r="17" fill="#fffaf3"/><circle cx="400" cy="620" r="17" fill="#fffaf3"/><circle cx="436.5" cy="619.2" r="17" fill="#fffaf3"/><circle cx="471.8" cy="617" r="17" fill="#fffaf3"/><circle cx="505" cy="613.3" r="17" fill="#fffaf3"/><circle cx="535" cy="608.3" r="17" fill="#fffaf3"/><circle cx="560.9" cy="602.1" r="17" fill="#fffaf3"/><circle cx="581.9" cy="595" r="17" fill="#fffaf3"/><circle cx="597.3" cy="587.1" r="17" fill="#fffaf3"/><circle cx="606.8" cy="578.7" r="17" fill="#fffaf3"/><circle cx="610" cy="570" r="17" fill="#fffaf3"/>
+<path d="M328,356 Q340,250 420,214 Q500,190 540,250 Q500,232 470,258 Q450,300 472,356 Z" fill="#c9474c"/>
+<path d="M470,258 Q500,232 540,250 Q520,262 500,300 Q480,280 470,258 Z" fill="#a93a40"/>
+<ellipse cx="400" cy="358" rx="96" ry="26" fill="#fffaf3"/>
+<circle cx="548" cy="252" r="26" fill="#fffaf3"/>
+</svg>
