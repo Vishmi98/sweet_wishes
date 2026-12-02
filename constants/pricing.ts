@@ -4,9 +4,15 @@ export const WEBSITE_DISCOUNT_PERCENTAGE = 10;
 export const PRICE_LIST_UPDATED = "November 2026";
 
 export const DISCOUNTED_CAKE_SLUGS: readonly string[] = [
+  "chocolate-cookie-drip-cake",
+  "strawberry-basket-celebration-cake",
+  "chocolates-drip-cake",
+  "strawberry-chocolate-drip-birthday-cake",
   "classic-white-bride-to-be-cake",
   "3rd-anniversary-celebration-cake",
   "mr-and-mrs-romantic-cake",
+  "chocolate-overload-drip-birthday-cake",
+  "best-dad-and-husband-drip-cake",
   "christmas-tree-butter-cake",
   "santa-claus-butter-cake",
   "christmas-wreath-butter-cake",

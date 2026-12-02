@@ -372,6 +372,127 @@ export const cakes = [
         price: 6000,
         image: "/cakes/lavender-floral-crown-birthday-cake.jpeg",
     },
+    {
+        slug: "chocolate-overload-drip-birthday-cake",
+        name: "Chocolate Overload Drip Birthday Cake",
+        category: "Birthday Cakes",
+        description:
+            "1.5kg Chocolate cake · chocolate buttericing · chocolate ganache drip · chocolate bars & treats · gold birthday topper",
+        story:
+            "A tall, indulgent birthday cake for true chocolate lovers. Smooth chocolate buttericing is finished with a glossy chocolate ganache drip, then piled high with chocolate bars, a cookies and cream bar drizzled with white chocolate, chocolate balls, chocolate chips and touches of edible gold leaf. Crowned with a gold geometric Happy Birthday topper.",
+        ingredients: [
+            "Chocolate cake",
+            "Chocolate buttericing",
+            "Chocolate ganache",
+            "Chocolate bars",
+            "Chocolate balls",
+            "Chocolate chips",
+            "Edible gold leaf",
+            "Gold cake topper",
+        ],
+        price: 9000,
+        image: "/cakes/chocolate-overload-drip-birthday-cake.jpg",
+    },
+    {
+        slug: "mermaid-under-the-sea-birthday-cake",
+        name: "Mermaid Under the Sea Birthday Cake",
+        category: "Birthday Cakes",
+        description:
+            "1.5kg Butter cake · ocean blue ombre buttericing · mermaid tail & sea creature decorations · personalized name",
+        story:
+            "A magical under-the-sea birthday cake with soft aqua and ocean blue ombre buttericing. Decorated with a blue mermaid tail on top, a purple mermaid tail on the side, a seahorse, starfish, seashells, coral, green seaweed and edible pearls. Finished with the birthday child's name in gold lettering, perfect for a mermaid-themed party.",
+        ingredients: [
+            "Butter cake",
+            "Blue ombre buttericing",
+            "Fondant mermaid tails",
+            "Fondant sea creatures & seashells",
+            "Fondant seaweed",
+            "Edible pearls",
+            "Gold fondant lettering",
+        ],
+        price: 8000,
+        image: "/cakes/mermaid-under-the-sea-birthday-cake.jpg",
+    },
+    {
+        slug: "pink-petal-vintage-birthday-cake",
+        name: "Pink Petal Vintage Birthday Cake",
+        category: "Birthday Cakes",
+        description:
+            "1kg Butter cake · ivory buttericing · pink buttericing petals · gold sprinkles · wooden birthday topper",
+        story:
+            "A soft and pretty vintage-style birthday cake in creamy ivory buttericing, painted with pink buttericing flower petals and gold sprinkle centres. Finished with piped vintage borders and a rustic wooden Happy Birthday topper. A simple, elegant choice for any birthday.",
+        ingredients: [
+            "Butter cake",
+            "Ivory buttericing",
+            "Pink buttericing",
+            "Gold sprinkles",
+            "Wooden cake topper",
+        ],
+        price: 5500,
+        image: "/cakes/pink-petal-vintage-birthday-cake.jpg",
+    },
+    {
+        slug: "best-dad-and-husband-drip-cake",
+        name: "Best Dad & Husband Drip Cake",
+        category: "Birthday Cakes",
+        description:
+            "1kg Chocolate cake · ivory buttericing · chocolate ganache drip · family silhouette · Best Dad & Husband lettering",
+        story:
+            "A heartfelt birthday cake made for a wonderful dad and husband. Ivory buttericing is finished with a rich chocolate ganache drip and topped with chocolate bars, chocolate cookies, chocolate balls and gold chocolate coins. A family silhouette wraps around the side, and the board carries a personalized 'BEST DAD & HUSBAND' message, finished with a gold Happy Birthday topper.",
+        ingredients: [
+            "Chocolate cake",
+            "Ivory buttericing",
+            "Chocolate ganache",
+            "Chocolate bars",
+            "Chocolate cookies",
+            "Chocolate balls",
+            "Gold chocolate coins",
+            "Edible family silhouette print",
+            "Fondant lettering",
+            "Gold cake topper",
+        ],
+        price: 7000,
+        image: "/cakes/best-dad-and-husband-drip-cake.jpg",
+    },
+    {
+        slug: "cricket-theme-birthday-cake",
+        name: "Cricket Theme Birthday Cake",
+        category: "Birthday Cakes",
+        description:
+            "1kg Butter cake · ivory & green buttericing · cricketer and cricket ball toppers · personalized name",
+        story:
+            "A sporty birthday cake for cricket lovers. Ivory and green two-tone buttericing is finished with piped grass, edible pearls and cricket ball toppers. A cricketer topper with the birthday person's name and jersey number takes centre stage, with their name in gold lettering on the board and a gold Happy Birthday topper above.",
+        ingredients: [
+            "Butter cake",
+            "Ivory buttericing",
+            "Green buttericing",
+            "Edible pearls",
+            "Gold fondant lettering",
+            "Non-edible cricketer & cricket ball toppers",
+            "Gold cake topper",
+        ],
+        price: 5800,
+        image: "/cakes/cricket-theme-birthday-cake.jpg",
+    },
+    {
+        slug: "boss-black-and-gold-birthday-cake",
+        name: "Boss Black & Gold Birthday Cake",
+        category: "Birthday Cakes",
+        description:
+            "750g Butter cake · ivory buttericing · black fondant 'BOSS' lettering · gold & black ball toppers · edible gold leaf",
+        story:
+            "A classy birthday cake made for the boss. Smooth ivory buttericing is accented with edible gold leaf, a deep black band and bold black 'BOSS' lettering. Topped with shiny gold and black ball toppers and a gold Happy Birthday topper, it's a stylish choice for a boss, a dad or anyone who runs the show.",
+        ingredients: [
+            "Butter cake",
+            "Ivory buttericing",
+            "Black fondant lettering & band",
+            "Edible gold leaf",
+            "Gold & black ball toppers",
+            "Gold cake topper",
+        ],
+        price: 5000,
+        image: "/cakes/boss-black-and-gold-birthday-cake.jpg",
+    },
 
     // SAMPLE Christmas cakes: the images are placeholder illustrations and the prices are estimates
     // based on similar 1kg butter cakes above. Replace each image with a real photo (e.g.
