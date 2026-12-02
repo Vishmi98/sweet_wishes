@@ -38,11 +38,16 @@ export const SERVICE_AREAS = [
   "Galle",
 ] as const;
 
+/** "Balapitiya, Ahungalla, ... and Galle" — every service area except our home town, for delivery copy. */
+export const DELIVERY_TOWNS = new Intl.ListFormat("en", { type: "conjunction" }).format(
+  SERVICE_AREAS.filter((town) => town !== "Ambalangoda"),
+);
+
 const prices = cakes.map((cake) => cake.price);
 
 export const BUSINESS = {
   name: "Sweet Wishes",
-  tagline: "Homemade Cakes in Ambalangoda",
+  tagline: "Homemade & Birthday Cakes in Ambalangoda",
   phone: "+94716091425",
   email: "sweetwishes.lk@gmail.com",
   logo: "/logo.png",
@@ -57,6 +62,13 @@ export const BUSINESS = {
     "https://www.instagram.com/sweetwisheslk",
     "https://www.tiktok.com/@_sweet_wishes_",
   ],
+  /** Google Business Profile links. Leave a link as "" to hide the buttons that use it. */
+  google: {
+    /** Google Maps → our listing → Share → Copy link (https://maps.app.goo.gl/…). */
+    profileUrl: "https://maps.app.goo.gl/tqKPJH5dma6FDKHz9",
+    /** Google Business Profile → Ask for reviews → copy link (https://g.page/r/…/review). */
+    writeReviewUrl: "https://g.page/r/CZx7IqlWvGGzEAE/review",
+  },
   priceRange: `LKR ${Math.min(...prices)} - ${Math.max(...prices)}`,
 } as const;
 
@@ -70,6 +82,7 @@ type PageMetadataInput = {
   imageAlt?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
 };
 
 /**
@@ -84,6 +97,7 @@ export function pageMetadata({
   imageAlt = `${BUSINESS.name} - ${BUSINESS.tagline}`,
   type = "website",
   publishedTime,
+  modifiedTime,
 }: PageMetadataInput): Metadata {
   const fullTitle = `${title} | ${BUSINESS.name}`;
   const images = [{ url: image, alt: imageAlt }];
@@ -99,7 +113,7 @@ export function pageMetadata({
       title: fullTitle,
       description,
       images,
-      ...(type === "article" ? { type, publishedTime } : { type }),
+      ...(type === "article" ? { type, publishedTime, modifiedTime } : { type }),
     },
     twitter: {
       card: "summary_large_image",
@@ -130,5 +144,7 @@ export const bakeryJsonLd = {
   priceRange: BUSINESS.priceRange,
   address: { "@type": "PostalAddress", ...BUSINESS.address },
   areaServed: SERVICE_AREAS.map((town) => ({ "@type": "City", name: town })),
-  sameAs: [...BUSINESS.socialLinks],
+  // The Google profile link tells Google that this website and the Maps listing are the same business.
+  sameAs: [...BUSINESS.socialLinks, ...(BUSINESS.google.profileUrl ? [BUSINESS.google.profileUrl] : [])],
+  ...(BUSINESS.google.profileUrl ? { hasMap: BUSINESS.google.profileUrl } : {}),
 };

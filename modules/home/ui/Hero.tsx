@@ -1,7 +1,10 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 import { BiHeart } from 'react-icons/bi'
 import { BsArrowRight } from 'react-icons/bs'
+
+import { averageRating, reviewCount } from '@/constants/reviews'
 
 const Hero = () => {
     return (
@@ -22,10 +25,15 @@ const Hero = () => {
                     </a>
                     <a className="text-link max-[390px]:text-[10px]" href="#story">Get to know us</a>
                 </div>
-                <div className="mt-9 flex items-center gap-[11px] text-[9px] tracking-[.02em] text-[#827671] max-[700px]:mt-6">
-                    <span className="text-[10px] tracking-[.15em] text-rose">★★★★★</span>
-                    <span>Loved by the neighborhood since 2021</span>
-                </div>
+                {/* Stars only appear once there are real reviews in constants/reviews.ts. */}
+                {reviewCount > 0 ? (
+                    <Link className="mt-9 flex w-fit items-center gap-[11px] text-[9px] tracking-[.02em] text-[#827671] transition-colors hover:text-rose-dark max-[700px]:mt-6" href="/reviews">
+                        <span className="text-[10px] tracking-[.15em] text-rose" aria-hidden="true">{"★".repeat(Math.round(Number(averageRating)))}</span>
+                        <span>Rated {averageRating} from {reviewCount} Google {reviewCount === 1 ? "review" : "reviews"}</span>
+                    </Link>
+                ) : (
+                    <p className="mt-9 mb-0 text-[9px] tracking-[.02em] text-[#827671] max-[700px]:mt-6">Loved by the neighborhood since 2021</p>
+                )}
             </div>
             <div className="relative w-[min(100%,510px)] justify-self-end md:px-[18px] pt-[13px] pb-[30px] max-[700px]:w-[min(100%,430px)] max-[700px]:justify-self-center max-[700px]:pr-[13px]">
                 <div className="relative h-[420px] overflow-hidden rounded-[49%_49%_3px_3px/43%_43%_3px_3px] bg-[#e9dcd1] shadow-[0_18px_50px_rgba(80,55,47,.1)] max-[1000px]:h-[340px] max-[700px]:h-[clamp(260px,77vw,360px)]">

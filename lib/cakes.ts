@@ -41,8 +41,21 @@ export function getDisplayPrice(cake: Cake) {
   return Math.round(getDiscountedPrice(cake.price, isCakeDiscounted(cake.slug)));
 }
 
+/** Lowest and highest price customers pay in a category, after website discounts. */
+export function getPriceRange(category: CakeCategory) {
+  const prices = getCakesInCategory(category).map(getDisplayPrice);
+  return { from: Math.min(...prices), to: Math.max(...prices) };
+}
+
 export function getStartingPrice(category: CakeCategory) {
-  return Math.min(...getCakesInCategory(category).map(getDisplayPrice));
+  return getPriceRange(category).from;
+}
+
+/** Size and flavour for price lists, e.g. "1kg butter cake": the first part of the cake's description. */
+export function cakeSize(cake: Cake) {
+  const [size] = cake.description.split("·");
+  const trimmed = size.trim();
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
 }
 
 /** Descriptive alt text, e.g. "Birthday Motorcycle Cake: 1kg Butter cake, buttericing frosting, motorcycle theme". */

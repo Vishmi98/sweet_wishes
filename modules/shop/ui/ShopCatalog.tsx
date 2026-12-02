@@ -2,12 +2,12 @@ import Link from "next/link";
 import { BsArrowRight } from "react-icons/bs";
 
 import CakeCard from "./CakeCard";
+import CategoryDetails from "./CategoryDetails";
 
 import type { CakeCategory } from "@/constants/categories";
 import { cakes } from "@/constants/data";
 import { GENERAL_WEBSITE_ORDER_MESSAGE } from "@/constants/pricing";
 import { activeCategories, getCakesInCategory } from "@/lib/cakes";
-import { SERVICE_AREAS } from "@/lib/site";
 
 type ShopCatalogProps = {
   /** Show one category (its page at /shop/<slug>). Omit for all cakes on /shop. */
@@ -16,10 +16,6 @@ type ShopCatalogProps = {
 
 const allCakesIntro =
   "From just-because cupcakes to the cake everyone remembers, homemade in Ambalangoda. Find the one that feels like you.";
-
-const deliveryTowns = new Intl.ListFormat("en", { type: "conjunction" }).format(
-  SERVICE_AREAS.filter((town) => town !== "Ambalangoda"),
-);
 
 export default function ShopCatalog({ category }: ShopCatalogProps) {
   const visibleCakes = category ? getCakesInCategory(category) : cakes;
@@ -93,23 +89,7 @@ export default function ShopCatalog({ category }: ShopCatalogProps) {
           <CakeCard cake={cake} index={cakes.indexOf(cake)} key={cake.slug} />
         ))}
       </div>
-      {category && (
-        <div className="mt-[54px] grid gap-5 border-t border-line pt-10 md:grid-cols-[1fr_1.2fr] md:gap-10">
-          <h2 className="m-0 font-[Georgia,Times_New_Roman,serif] text-[clamp(28px,3vw,38px)] font-normal leading-[1.1] tracking-[-.04em]">
-            {category.label}, <em className="font-normal text-rose">delivered.</em>
-          </h2>
-          <div className="space-y-3 text-[11px] leading-[1.8] text-[#827671]">
-            <p className="m-0">
-              Every cake is baked to order in our Ambalangoda kitchen, so pre-orders are recommended.
-              Choose a design above, or send us a photo of your own idea on WhatsApp.
-            </p>
-            <p className="m-0">
-              We deliver to {deliveryTowns}. The delivery fee depends on your location: share it with us on
-              WhatsApp and we&apos;ll confirm the fee and your final total.
-            </p>
-          </div>
-        </div>
-      )}
+      {category && <CategoryDetails category={category} />}
       <div className="mt-[54px] flex items-center justify-between gap-4 border-t border-line py-5 text-[11px] text-[#827671]">
         <span>Have a special idea in mind?</span>
         <a

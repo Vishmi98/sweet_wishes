@@ -3,19 +3,21 @@ import Link from "next/link";
 
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import { averageRating, reviewCount } from "@/constants/reviews";
 import CustomerReviews from "@/modules/reviews/ui/CustomerReviews";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Customer Review Preview",
+    title: "Customer Reviews: Homemade Cakes in Ambalangoda",
     description:
-      "Preview the Sweet Wishes customer review page with clearly labeled sample ratings and order references.",
+      reviewCount > 0
+        ? `What customers say about Sweet Wishes, a home bakery in Ambalangoda: rated ${averageRating} out of 5 from ${reviewCount} Google ${reviewCount === 1 ? "review" : "reviews"}.`
+        : "Customer reviews of Sweet Wishes, a home bakery in Ambalangoda baking birthday, wedding and custom cakes to order.",
     path: "/reviews",
   }),
-  // Sample reviews only — keep out of search results (and out of app/sitemap.ts)
-  // until real customer reviews replace them.
-  robots: { index: false, follow: true },
+  // An empty reviews page has nothing worth showing in search results (app/sitemap.ts skips it too).
+  ...(reviewCount === 0 ? { robots: { index: false, follow: true } } : {}),
 };
 
 export default function ReviewsPage() {
@@ -36,8 +38,8 @@ export default function ReviewsPage() {
             A little love, <em className="font-normal text-rose">in every review.</em>
           </h1>
           <p className="mx-auto mt-5 mb-0 max-w-[520px] text-[11px] leading-[1.9] text-[#827671]">
-            A preview of how customer feedback will appear, with ratings and
-            order references. All reviews shown are fictional samples.
+            Real reviews from our customers on Google, shared here word for word. Thank you to everyone
+            who has trusted our Ambalangoda kitchen with their celebration.
           </p>
         </div>
       </section>

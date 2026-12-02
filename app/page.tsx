@@ -11,6 +11,7 @@ import { GENERAL_WEBSITE_ORDER_MESSAGE } from "@/constants/pricing";
 import Hero from "@/modules/home/ui/Hero";
 import Categories from "@/modules/home/ui/Categories";
 import Story from "@/modules/home/ui/Story";
+import HomeReviews from "@/modules/home/ui/HomeReviews";
 import FAQ from "@/modules/home/ui/FAQ";
 
 // Title, description and share preview come from the root layout.
@@ -64,6 +65,8 @@ export default function Home() {
       <Categories />
 
       <Story />
+
+      <HomeReviews />
 
       <FAQ />
 

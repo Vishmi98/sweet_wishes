@@ -9,9 +9,9 @@ import Navbar from "../components/Navbar";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cake Ideas & Stories from our Kitchen",
+  title: "Cake Guides, Ideas & Stories from Ambalangoda",
   description:
-    "Read the Sweet Wishes journal from Ambalangoda for cake ideas, celebration inspiration and little notes from our kitchen.",
+    "Cake guides from our Ambalangoda kitchen: birthday cake ideas with prices, how many people a 1kg cake serves, Christmas cakes and keeping cakes fresh in the heat.",
   path: "/blogs",
 });
 
@@ -34,7 +34,7 @@ export default function BlogsPage() {
         </div>
 
         <article className="grid grid-cols-[1.1fr_.9fr] items-center bg-cream max-[700px]:grid-cols-1">
-          <Link className="group relative block min-h-[410px] overflow-hidden bg-[#f1e8df] max-[1000px]:min-h-[350px] max-[700px]:aspect-[1.35] max-[700px]:min-h-0" href={`/blogs/${featuredBlog.slug}`}>
+          <Link className="group relative block min-h-[450px] overflow-hidden bg-[#f1e8df] max-[1000px]:min-h-[350px] max-[700px]:aspect-[1.35] max-[700px]:min-h-0" href={`/blogs/${featuredBlog.slug}`}>
             <Image
               src={featuredBlog.image}
               alt={featuredBlog.imageAlt}

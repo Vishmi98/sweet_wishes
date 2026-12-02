@@ -1,79 +1,68 @@
-export type CustomerReview = {
-  orderNumber: string;
+export type GoogleReview = {
+  /** First name and last initial, e.g. "Malmi T.", for the reviewer's privacy. */
   name: string;
-  date: string;
-  rating: number;
-  title: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  /** Month it was posted, as "YYYY-MM". Google shows "a week ago": convert that to the month. */
+  postedMonth: string;
+  /** The review text copied exactly from Google, emojis included. */
   comment: string;
-  productName: string;
-  isSample: boolean;
 };
 
-export const customerReviews: CustomerReview[] = [
+/**
+ * Real reviews from our Google Business Profile, newest first. Copy new ones in as they arrive,
+ * including any that are less than 5 stars, so the rating shown on the site stays honest.
+ *
+ * Don't add schema.org Review or AggregateRating markup for these: Google doesn't show stars for
+ * a business's reviews of itself, and its rules forbid marking up reviews copied from another site.
+ */
+export const googleReviews: GoogleReview[] = [
   {
-    orderNumber: "SW-SAMPLE-1042",
-    name: "Amaya P.",
-    date: "October 18, 2026",
+    name: "Malmi Tharindi",
     rating: 5,
-    title: "Made the birthday feel extra special",
+    postedMonth: "2026-11",
     comment:
-      "The cake looked beautiful, and the personalized details were exactly what we hoped for. It was the sweetest surprise of the day.",
-    productName: "Pink Flower Birthday Cake",
-    isSample: true,
+      "The perfect cake for every occasion! Beautifully made, incredibly soft, fresh, and absolutely delicious. Highly recommended for anyone looking for a cake that tastes as good as it looks! 💗",
   },
   {
-    orderNumber: "SW-SAMPLE-1038",
-    name: "Dilan R.",
-    date: "October 12, 2026",
+    name: "u gayashan",
     rating: 5,
-    title: "A hit with all the chocolate lovers",
-    comment:
-      "Rich, delicious, and decorated so nicely. Everyone wanted to know where we got it!",
-    productName: "Chocolate Cookie Drip Cake",
-    isSample: true,
+    postedMonth: "2026-11",
+    comment: "The best tasty homemade cake in down south",
   },
   {
-    orderNumber: "SW-SAMPLE-1031",
-    name: "Nethmi S.",
-    date: "October 5, 2026",
+    name: "Kushan Udara",
     rating: 5,
-    title: "Beautiful from the first look",
-    comment:
-      "The elegant finish made the cake a lovely centrepiece for our celebration. It tasted just as good as it looked.",
-    productName: "Classic White Bride-to-Be Cake",
-    isSample: true,
+    postedMonth: "2026-11",
+    comment: "One of the best homemade cakes I've ever tasted. Highly recommended!",
   },
   {
-    orderNumber: "SW-SAMPLE-1026",
-    name: "Kasun M.",
-    date: "September 28, 2026",
-    rating: 4,
-    title: "A fun surprise for a motorcycle fan",
+    name: "ishini udara",
+    rating: 5,
+    postedMonth: "2026-11",
     comment:
-      "The theme came together wonderfully and made the birthday boy smile. The cake was fresh and enjoyable.",
-    productName: "Birthday Motorcycle Cake",
-    isSample: true,
+      "Excellent service, amazing quality, and stunning cake designs. I'm extremely happy with my order. Fresh, soft, and delicious. Definitely ordering again",
   },
   {
-    orderNumber: "SW-SAMPLE-1019",
-    name: "Tharushi W.",
-    date: "September 19, 2026",
+    name: "Shanjit Premkumar",
     rating: 5,
-    title: "A lovely anniversary centrepiece",
+    postedMonth: "2026-11",
     comment:
-      "The cake was beautifully made and added a special touch to our anniversary dinner. We would happily order again.",
-    productName: "3rd Anniversary Celebration Cake",
-    isSample: true,
-  },
-  {
-    orderNumber: "SW-SAMPLE-1012",
-    name: "Ravindu J.",
-    date: "September 10, 2026",
-    rating: 5,
-    title: "Fresh, pretty, and delicious",
-    comment:
-      "The decorations were delicate and the cake was lovely to share with family. Ordering was easy too.",
-    productName: "Pink Flower Bento Cupcake Box",
-    isSample: true,
+      "Got a cake delivered was on time. Cake was as shown before and was moist",
   },
 ];
+
+export const reviewCount = googleReviews.length;
+
+/** Average star rating to one decimal place, e.g. "4.8". Empty when there are no reviews. */
+export const averageRating =
+  reviewCount === 0
+    ? ""
+    : (googleReviews.reduce((total, review) => total + review.rating, 0) / reviewCount).toFixed(1);
+
+/** "2026-11" → "November 2026". */
+export function formatReviewMonth(postedMonth: string) {
+  const [year, month] = postedMonth.split("-").map(Number);
+  return new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(Date.UTC(year, month - 1, 1)),
+  );
+}

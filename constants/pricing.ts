@@ -1,5 +1,8 @@
 export const WEBSITE_DISCOUNT_PERCENTAGE = 10;
 
+/** Shown on the price list page. Update it whenever you change cake prices in constants/data.ts. */
+export const PRICE_LIST_UPDATED = "November 2026";
+
 export const DISCOUNTED_CAKE_SLUGS: readonly string[] = [
   "classic-white-bride-to-be-cake",
   "3rd-anniversary-celebration-cake",

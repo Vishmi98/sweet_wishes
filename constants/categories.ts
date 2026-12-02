@@ -5,6 +5,8 @@ export type CakeCategory = {
   name: string;
   /** Sentence-case name for breadcrumbs and links. */
   label: string;
+  /** The name as written mid-sentence, e.g. "birthday cakes". Keep proper nouns capitalised ("Christmas cakes"). */
+  inlineLabel: string;
   /** Page title without the brand (the layout appends " | Sweet Wishes"). */
   title: string;
   /** Big page heading; `headingAccent` follows it in the rose italic style. */
@@ -14,6 +16,11 @@ export type CakeCategory = {
   intro: string;
   /** Search result snippet, about 130 characters. The starting price is appended automatically. */
   description: string;
+  /**
+   * Extra questions for the FAQ on the category page. A "How much do ... cost?" question
+   * with live prices is always shown first, so don't put prices in these answers.
+   */
+  faqs?: { question: string; answer: string }[];
 };
 
 /**
@@ -25,18 +32,37 @@ export const cakeCategories: CakeCategory[] = [
     slug: "birthday-cakes",
     name: "Birthday Cakes",
     label: "Birthday cakes",
-    title: "Birthday Cakes in Ambalangoda",
+    inlineLabel: "birthday cakes",
+    title: "Birthday Cakes in Ambalangoda with Prices",
     heading: "Birthday cakes",
     headingAccent: "in Ambalangoda.",
     intro:
       "Personalised birthday cakes with names, ages and themes, baked to order in butter or chocolate. Pick a design below or send us your own idea.",
     description:
-      "Personalised birthday cakes baked to order in Ambalangoda, delivered to Hikkaduwa, Balapitiya, Galle and nearby towns.",
+      "Birthday cake designs with prices: personalised butter and chocolate cakes baked to order in Ambalangoda, delivered to nearby towns.",
+    faqs: [
+      {
+        question: "Can you write a name, age or message on the cake?",
+        answer:
+          "Yes. Every birthday cake is personalised. Tell us the name, age and any message when you order on WhatsApp, and we'll add it to the design.",
+      },
+      {
+        question: "Which flavours do your birthday cakes come in?",
+        answer:
+          "Our birthday cakes are baked as butter cake or chocolate cake, then finished with buttericing, fondant decorations or chocolate ganache, depending on the design.",
+      },
+      {
+        question: "Can I order a birthday cake from my own design?",
+        answer:
+          "Yes. Send us a photo of the design you like, or describe your idea, on WhatsApp. We'll let you know what we can make and confirm the price with you.",
+      },
+    ],
   },
   {
     slug: "cupcakes",
     name: "Cup Cakes",
     label: "Cupcakes",
+    inlineLabel: "cupcakes",
     title: "Cupcakes in Ambalangoda",
     heading: "Cupcakes",
     headingAccent: "in Ambalangoda.",
@@ -49,6 +75,7 @@ export const cakeCategories: CakeCategory[] = [
     slug: "wedding-anniversary-cakes",
     name: "Anniversary/ Wedding Cakes",
     label: "Wedding & anniversary cakes",
+    inlineLabel: "wedding & anniversary cakes",
     title: "Wedding & Anniversary Cakes in Ambalangoda",
     heading: "Wedding & anniversary cakes",
     headingAccent: "in Ambalangoda.",
@@ -61,6 +88,7 @@ export const cakeCategories: CakeCategory[] = [
     slug: "custom-cakes",
     name: "Custom Cakes",
     label: "Custom cakes",
+    inlineLabel: "custom cakes",
     title: "Custom Cakes in Ambalangoda",
     heading: "Custom cakes",
     headingAccent: "in Ambalangoda.",
@@ -73,6 +101,7 @@ export const cakeCategories: CakeCategory[] = [
     slug: "christmas-cakes",
     name: "Christmas Cakes",
     label: "Christmas cakes",
+    inlineLabel: "Christmas cakes",
     title: "Christmas Cakes in Ambalangoda",
     heading: "Christmas cakes",
     headingAccent: "in Ambalangoda.",

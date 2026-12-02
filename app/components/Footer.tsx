@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { GENERAL_WEBSITE_ORDER_MESSAGE } from "@/constants/pricing";
+import { BUSINESS } from "@/lib/site";
 
 export default function Footer() {
   const currentYear = 2026;
@@ -23,7 +24,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed">
-              Handcrafted custom cakes made fresh for every celebration. Baked with love and fine quality ingredients.
+              Homemade cakes baked to order in Ambalangoda, Sri Lanka. Made fresh for every celebration with love and fine quality ingredients.
             </p>
           </div>
 
@@ -142,6 +143,19 @@ export default function Footer() {
                 </svg>
               </a>
 
+              {/* YouTube */}
+              <a
+                href="https://www.youtube.com/@SweetWishesLK"
+                aria-label="YouTube"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-full bg-white border border-[#E0D8CC] text-muted hover:text-rose hover:border-rose transition-colors"
+              >
+                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                </svg>
+              </a>
+
               {/* WhatsApp */}
               <a
                 href={`https://wa.me/94716091425?text=${GENERAL_WEBSITE_ORDER_MESSAGE}`}
@@ -162,10 +176,26 @@ export default function Footer() {
         {/* Footer Bottom */}
         <div className="mt-12 py-5 md:py-8 border-t border-[#F0EAE1] flex flex-col sm:flex-row items-center justify-between text-xs text-[#A37078] gap-2 md:gap-4">
           <span>© {currentYear} Sweet Wishes. All rights reserved.</span>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {/* <Link href="/cake-price-list" className="transition-colors hover:text-rose-dark">
+              Cake price list
+            </Link> */}
+            <Link href="/shop/birthday-cakes" className="transition-colors hover:text-rose-dark">
+              Birthday cakes
+            </Link>
             <Link href="/reviews" className="transition-colors hover:text-rose-dark">
               Customer reviews
             </Link>
+            {BUSINESS.google.writeReviewUrl && (
+              <a
+                href={BUSINESS.google.writeReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-rose-dark"
+              >
+                Review us on Google
+              </a>
+            )}
             <span>Baked fresh, shared with love.</span>
           </div>
         </div>

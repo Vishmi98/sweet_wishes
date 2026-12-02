@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import JsonLd from "./components/JsonLd";
+import { formatPrice } from "@/constants/pricing";
+import { getActiveCategory, getStartingPrice } from "@/lib/cakes";
 import { bakeryJsonLd, BUSINESS, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -14,8 +16,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteDescription =
-  "Homemade birthday cakes, wedding and anniversary cakes, and delicious cupcakes baked to order in Ambalangoda, Sri Lanka. Cake delivery available to Balapitiya, Hikkaduwa, Ahungalla, Kosgoda, Elpitiya, Karandeniya, Bentota, Aluthgama, Galle and nearby areas. Order your custom cake on WhatsApp!";
+// Kept under ~160 characters so Google shows it whole; the price makes the snippet answer "how much?".
+const birthdayCakes = getActiveCategory("birthday-cakes");
+const siteDescription = `Homemade cakes in Ambalangoda, baked to order: birthday cakes${
+  birthdayCakes ? ` from ${formatPrice(getStartingPrice(birthdayCakes))}` : ""
+}, cupcakes, wedding & custom cakes. Delivered to Hikkaduwa, Balapitiya, Galle & nearby.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

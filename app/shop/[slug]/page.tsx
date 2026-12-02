@@ -205,7 +205,7 @@ async function CakePageContent({ params }: CakePageProps) {
             className="group/link text-link text-rose-dark inline-flex items-center gap-2 pb-1 border-b border-line w-fit transition-colors hover:text-ink"
             href={`/shop/${category.slug}`}
           >
-            See all {category.label.toLowerCase()}
+            See all {category.inlineLabel}
             <FiArrowUpRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
               aria-hidden="true"
